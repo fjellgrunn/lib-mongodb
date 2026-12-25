@@ -1,0 +1,33 @@
+name: Check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        node: [22, 24]
+    services:
+      mongo:
+        image: mongo@sha256:409c6c0c62512e19f2b24460e17d5114ed147d555ef4b782d72c902cb816c81c
+        ports:
+          - 27017/tcp
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ping:1}).ok'" --health-interval 5s --health-timeout 5s --health-retries 16
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - run: npm test
+        env:
+          FJELL_MONGO_URL: mongodb://127.0.0.1:${{ job.services.mongo.ports['27017'] }}
+      - run: npm run example
+        env:
+          FJELL_MONGO_URL: mongodb://127.0.0.1:${{ job.services.mongo.ports['27017'] }}
+      - run: git diff --exit-code -- dist && test -z "$(git ls-files --others --exclude-standard dist)"
+      - run: npm pack --dry-run

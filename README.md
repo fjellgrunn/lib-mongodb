@@ -1,10 +1,24 @@
-[![Fjell · TypeScript · MongoDB](docs/cover.jpg)](https://getfjell.com/)
+# @fjell/lib-mongodb · TypeScript
 
-# Fjell MongoDB for TypeScript
+Stores one Item per MongoDB document. Index the parent key and kind to read pages of direct children, and check the current value before a write.
 
-**Does one screen need all the registrations under a specific team season?** MongoStore keeps one document per Item. It indexes the full parent path, so two teams can each have a registration zero without colliding. An independent player can transfer without rewriting an earlier appearance.
+[Source release 0.1.0](https://github.com/fjellgrunn/lib-mongodb/tree/bfaf13df3351e153fa62c08abbb60f9fd9653fa0) · [Tests](tests) · [Integration checks](docs/playbooks.md)
 
-[Runnable example](examples/demo.mjs) · [Agent instructions](AGENTS.md) · [Playbooks](docs/playbooks.md) · [Fjell field guide](https://getfjell.com/)
+## Read direct children
+
+Select entries by kind and the entire parent token. Sort by complete identity before applying a page limit. With entry `0` under each of two accounts, a page for account `A` must exclude the entry under `B`.
+
+**Public API** · `MongoStore`
+
+## Install in an application
+
+Use Node.js 22.14+ or 24 with npm. Install this source archive in your application and commit the lockfile.
+
+```sh
+npm install --save-exact @fjell/lib-mongodb@https://codeload.github.com/fjellgrunn/lib-mongodb/tar.gz/bfaf13df3351e153fa62c08abbb60f9fd9653fa0
+```
+
+[API reference](https://getfjell.com/lib-mongodb.html?language=typescript) · [Diagram](https://getfjell.com/diagrams.html?language=typescript#flow-lib-mongodb) · [Dependencies](https://getfjell.com/architecture.html?language=typescript#part-lib-mongodb)
 
 ## Run the example
 
@@ -15,6 +29,11 @@ Use an isolated local MongoDB server with permission to create and drop test col
 export FJELL_MONGO_URL=mongodb://127.0.0.1:27017
 npm ci && npm run example
 ```
+
+The direct-child page returns four field values in key order, 7, 1, 9 and 4. It includes historical records under the selected parent.
+
+<details>
+<summary>Sample application · fixture values and source</summary>
 
 The first team’s 2026 season returns shirts 7, 1, 9 and 4 in token order. This page includes historical registrations, including ones that have ended.
 
@@ -61,6 +80,8 @@ try {
   }
 }
 ```
+
+</details>
 
 ## When to use it
 

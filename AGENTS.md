@@ -1,4 +1,4 @@
-# Using @fjell/lib-mongodb 0.1.0 with an agent
+# Using @fjell/lib-mongodb 0.2.0 with an agent
 
 A document-level conditional write can protect an Item while multiple clients race to edit it.
 
@@ -46,3 +46,7 @@ npm ci && npm test && npm run example && npm pack --dry-run
 The first team’s 2026 season returns shirts 7, 1, 9 and 4 in token order. This page includes historical registrations, including ones that have ended.
 
 The real-service suite exercises standalone MongoDB. Replica-set failover, sharding, driver encryption and application-specific authorization need their own tests. Guarded removal is a hard delete with no cascade.
+
+## Decision storage
+
+Use the [decision store guide](DECISIONS.md) for this release. Exercise the component contract and the cross-store checks with disposable data. The application owns the scope and the complete record history.

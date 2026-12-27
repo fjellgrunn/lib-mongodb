@@ -1,8 +1,10 @@
 # @fjell/lib-mongodb · TypeScript
 
+**Release 0.2.0** · [Store Decisions in MongoDB](DECISIONS.md) with `@fjell/lib-mongodb/decisions`.
+
 Stores one Item per MongoDB document. Index the parent key and kind to read pages of direct children, and check the current value before a write.
 
-[Source release 0.1.0](https://github.com/fjellgrunn/lib-mongodb/tree/bfaf13df3351e153fa62c08abbb60f9fd9653fa0) · [Tests](tests) · [Integration checks](docs/playbooks.md)
+[Source release 0.2.0](https://github.com/fjellgrunn/lib-mongodb/releases/tag/v0.2.0) · [Tests](tests) · [Integration checks](docs/playbooks.md)
 
 ## Read direct children
 
@@ -15,14 +17,14 @@ Select entries by kind and the entire parent token. Sort by complete identity be
 Use Node.js 22.14+ or 24 with npm. Install this source archive in your application and commit the lockfile.
 
 ```sh
-npm install --save-exact @fjell/lib-mongodb@https://codeload.github.com/fjellgrunn/lib-mongodb/tar.gz/bfaf13df3351e153fa62c08abbb60f9fd9653fa0
+npm install --save-exact https://github.com/fjellgrunn/lib-mongodb/releases/download/v0.2.0/fjell-lib-mongodb-0.2.0.tgz
 ```
 
 [API reference](https://getfjell.com/lib-mongodb.html?language=typescript) · [Diagram](https://getfjell.com/diagrams.html?language=typescript#flow-lib-mongodb) · [Dependencies](https://getfjell.com/architecture.html?language=typescript#part-lib-mongodb)
 
 ## Run the example
 
-This is a v0.1.0 source project. Start in a clean checkout with Node.js 22.14+ or 24.
+This is a v0.2.0 source project. Start in a clean checkout with Node.js 22.14+ or 24.
 Use an isolated local MongoDB server with permission to create and drop test collections in `fjell_test`. CI uses MongoDB 8. The example runs on a disposable collection named with a random suffix. It removes that collection when finished.
 
 ```sh

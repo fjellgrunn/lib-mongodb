@@ -7,7 +7,7 @@
   "distribution": {
     "name": "@fjell/lib-mongodb",
     "channel": "source",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "entry": "AGENTS.md"
   },
   "decision": {
@@ -17,7 +17,8 @@
   },
   "integration": {
     "surface": [
-      "MongoStore"
+      "MongoStore",
+      "MongoDecisionStore"
     ],
     "approach": "Initialize the store on a disposable collection. Check the unique storage identity and the child-listing order before comparing a two-client race. Clean up only the explicitly allocated test database.",
     "discovery": "Start at the root of the checked-out project. Match its revision to the consuming lockfile or the example's edition."

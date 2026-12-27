@@ -26,6 +26,9 @@ jobs:
       - run: npm test
         env:
           FJELL_MONGO_URL: mongodb://127.0.0.1:${{ job.services.mongo.ports['27017'] }}
+      - run: npm run test:decisions
+        env:
+          FJELL_MONGO_PORT: ${{ job.services.mongo.ports['27017'] }}
       - run: npm run example
         env:
           FJELL_MONGO_URL: mongodb://127.0.0.1:${{ job.services.mongo.ports['27017'] }}
